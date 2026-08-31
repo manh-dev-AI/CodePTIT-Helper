@@ -55,7 +55,7 @@ CPH.Toolbar = (() => {
     .toolbar-btn .shortcut { font-size:10px; color:#475569; font-family:monospace; background:rgba(255,255,255,.03); padding:2px 6px; border-radius:4px; border:1px solid rgba(255,255,255,.06); }
     .toolbar-btn.success { background:rgba(34,197,94,.12); color:#4ade80; }
     .toolbar-btn.success .icon { background:rgba(34,197,94,.2); color:#4ade80; }
-    .toolbar-btn[data-action="copy-problem"] .icon{color:#60a5fa} .toolbar-btn[data-action="copy-html"] .icon{color:#c084fc} .toolbar-btn[data-action="copy-markdown"] .icon{color:#34d399} .toolbar-btn[data-action="copy-input"] .icon{color:#fbbf24} .toolbar-btn[data-action="copy-output"] .icon{color:#f97316} .toolbar-btn[data-action="copy-testcase"] .icon{color:#2dd4bf} .toolbar-btn[data-action="copy-code"] .icon{color:#f472b6} .toolbar-btn[data-action="copy-title"] .icon{color:#a78bfa} .toolbar-btn[data-action="download"] .icon{color:#38bdf8} .toolbar-btn[data-action="open-vscode"] .icon{color:#007ACC}
+    .toolbar-btn[data-action="copy-problem"] .icon{color:#60a5fa} .toolbar-btn[data-action="copy-html"] .icon{color:#c084fc} .toolbar-btn[data-action="copy-markdown"] .icon{color:#34d399} .toolbar-btn[data-action="copy-input"] .icon{color:#fbbf24} .toolbar-btn[data-action="copy-output"] .icon{color:#f97316} .toolbar-btn[data-action="copy-testcase"] .icon{color:#2dd4bf} .toolbar-btn[data-action="copy-filename"] .icon{color:#f472b6} .toolbar-btn[data-action="download"] .icon{color:#38bdf8} .toolbar-btn[data-action="open-vscode"] .icon{color:#007ACC}
     .toolbar-footer { padding:8px 16px; border-top:1px solid rgba(148,163,184,.08); text-align:center; }
     .toolbar-footer-text { font-size:10px; color:#475569; }
     .toolbar-body::-webkit-scrollbar{width:4px} .toolbar-body::-webkit-scrollbar-track{background:transparent} .toolbar-body::-webkit-scrollbar-thumb{background:rgba(148,163,184,.2);border-radius:4px}
@@ -76,8 +76,7 @@ CPH.Toolbar = (() => {
       { action:'download', label:'Download Files', icon:'download', shortcut:'Alt+D' },
     ]},
     { section: 'Info', items: [
-      { action:'copy-code', label:'Copy Code', icon:'code' },
-      { action:'copy-title', label:'Copy Title', icon:'title' },
+      { action:'copy-filename', label:'Copy Filename + Title', icon:'code' },
     ]},
     { section: 'VS Code', items: [
       // Sends problem + testcases to CPH; VS Code shows language picker natively
@@ -129,8 +128,7 @@ CPH.Toolbar = (() => {
       'copy-input': () => CPH.Clipboard.copyInput(),
       'copy-output': () => CPH.Clipboard.copyOutput(),
       'copy-testcase': () => CPH.Clipboard.copyTestcase(),
-      'copy-code': () => CPH.Clipboard.copyCode(),
-      'copy-title': () => CPH.Clipboard.copyTitle(),
+      'copy-filename': () => CPH.Clipboard.copyFilename(),
       'download': () => CPH.Download.downloadTestcases(),
     };
     const fn = actions[action];
@@ -157,9 +155,8 @@ CPH.Toolbar = (() => {
       if (i > 0) body += '<div class="toolbar-divider"></div>';
       body += `<div><div class="toolbar-section-label">${s.section}</div>`;
       s.items.forEach(b => {
-        const lbl = b.action === 'copy-code' ? `Copy Code: ${code||'—'}` : b.label;
         const sc = b.shortcut ? `<span class="shortcut">${b.shortcut}</span>` : '';
-        body += `<button class="toolbar-btn" data-action="${b.action}"><span class="icon">${ICONS[b.icon]}</span><span class="label">${lbl}</span>${sc}</button>`;
+        body += `<button class="toolbar-btn" data-action="${b.action}"><span class="icon">${ICONS[b.icon]}</span><span class="label">${b.label}</span>${sc}</button>`;
       });
       body += '</div>';
     });
@@ -223,8 +220,6 @@ CPH.Toolbar = (() => {
     if (!shadowRoot) return;
     const el = shadowRoot.querySelector('.toolbar-code');
     if (el) el.textContent = code || '—';
-    const cb = shadowRoot.querySelector('[data-action="copy-code"] .label');
-    if (cb) cb.textContent = `Copy Code: ${code||'—'}`;
   };
 
   return { inject, remove, exists, updateCode, handleAction };
