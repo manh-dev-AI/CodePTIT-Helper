@@ -93,21 +93,15 @@ CPH.Clipboard = (() => {
   };
 
   /**
-   * Copy problem code (e.g., ICPC0107)
+   * Copy filename + title combined (e.g. "J03011 - Số nguyên tố")
+   * Ready to use as a Java file/class name reference
    */
-  const copyCode = async () => {
+  const copyFilename = async () => {
     const code = CPH.Parser.getCodeFromTitle();
-    if (!code) return false;
-    return copyText(code);
-  };
-
-  /**
-   * Copy problem title
-   */
-  const copyTitle = async () => {
     const title = CPH.Parser.getProblemTitle();
-    if (!title) return false;
-    return copyText(title);
+    if (!code && !title) return false;
+    const text = code && title ? `${code} - ${title}` : (code || title);
+    return copyText(text);
   };
 
   return {
@@ -118,7 +112,6 @@ CPH.Clipboard = (() => {
     copyInput,
     copyOutput,
     copyTestcase,
-    copyCode,
-    copyTitle,
+    copyFilename,
   };
 })();
